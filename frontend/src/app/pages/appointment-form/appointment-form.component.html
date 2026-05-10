@@ -1,0 +1,44 @@
+<section class="page">
+  <header class="header">
+    <div>
+      <h1>{{ isEditing ? 'Reagendar cita' : 'Agendar cita' }}</h1>
+      <p>{{ isEditing ? 'Actualiza los datos de la cita seleccionada.' : 'Registra una nueva cita medica.' }}</p>
+    </div>
+    <a class="button" routerLink="/appointments">Ver listado</a>
+  </header>
+
+  <p *ngIf="isLoading">Cargando informacion...</p>
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <form [formGroup]="appointmentForm" (ngSubmit)="save()" *ngIf="!isLoading">
+    <label>
+      Paciente
+      <input type="text" formControlName="patientName" placeholder="Nombre completo" />
+    </label>
+
+    <label>
+      Documento
+      <input type="text" formControlName="patientDocument" placeholder="Numero de identificacion" />
+    </label>
+
+    <label>
+      Medico y especialidad
+      <select formControlName="doctorId">
+        <option value="">Selecciona un medico</option>
+        <option *ngFor="let doctor of doctors" [value]="doctor.id">
+          {{ doctor.name }} - {{ doctor.specialty }}
+        </option>
+      </select>
+    </label>
+
+    <label>
+      Fecha y hora
+      <input type="datetime-local" formControlName="startAt" step="1200" [min]="minimumStartAt" />
+    </label>
+
+    <div class="form-actions">
+      <button type="submit">{{ isEditing ? 'Guardar cambios' : 'Agendar cita' }}</button>
+      <a class="button" routerLink="/appointments">Cancelar</a>
+    </div>
+  </form>
+</section>

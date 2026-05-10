@@ -1,0 +1,45 @@
+<section class="page">
+  <header class="header">
+    <div>
+      <h1>Citas Medicas</h1>
+      <p>Listado de citas agendadas.</p>
+    </div>
+    <a class="button" routerLink="/appointments/new">Agendar cita</a>
+  </header>
+
+  <p class="success" *ngIf="message">{{ message }}</p>
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <div class="actions">
+    <button type="button" (click)="loadAppointments()">Actualizar listado</button>
+  </div>
+
+  <p *ngIf="isLoading">Cargando informacion...</p>
+  <p *ngIf="!isLoading && appointments.length === 0">No hay citas registradas.</p>
+
+  <table *ngIf="!isLoading && appointments.length > 0">
+    <thead>
+      <tr>
+        <th>Paciente</th>
+        <th>Documento</th>
+        <th>Medico</th>
+        <th>Especialidad</th>
+        <th>Fecha</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let appointment of appointments">
+        <td>{{ appointment.patientName }}</td>
+        <td>{{ appointment.patientDocument }}</td>
+        <td>{{ getDoctorLabel(appointment) }}</td>
+        <td>{{ appointment.specialty }}</td>
+        <td>{{ appointment.startAt | date: 'medium' }}</td>
+        <td class="table-actions">
+          <a class="button" [routerLink]="['/appointments', appointment.id, 'edit']">Reagendar</a>
+          <button type="button" (click)="cancel(appointment)">Cancelar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
